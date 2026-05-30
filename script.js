@@ -18,14 +18,19 @@
   const closeMenu = () => {
     menu.classList.remove('open');
     toggle.classList.remove('open');
+    document.body.classList.remove('menu-open');
     toggle.setAttribute('aria-expanded', 'false');
   };
   toggle.addEventListener('click', () => {
     const open = menu.classList.toggle('open');
     toggle.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
   });
   menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  // Fecha o menu com a tecla ESC ou ao girar/redimensionar para desktop
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 760) closeMenu(); });
 
   /* ---------- Animações de revelação ao rolar ---------- */
   const revealTargets = document.querySelectorAll(

@@ -49,7 +49,12 @@ body {
   line-height: 1.65;
   font-weight: 300;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: rgba(194, 161, 78, 0.2);
 }
+/* Trava qualquer rolagem do body quando o menu mobile está aberto */
+body.menu-open { overflow: hidden; }
+img, svg { max-width: 100%; }
 h1, h2, h3 { margin: 0; font-weight: 500; line-height: 1.15; }
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -689,44 +694,115 @@ img { max-width: 100%; display: block; }
 /* =========================================================
    RESPONSIVO
    ========================================================= */
+
+/* ---------- Tablets (≤ 980px) ---------- */
 @media (max-width: 980px) {
   .features-grid { grid-template-columns: repeat(2, 1fr); }
   .products-grid { grid-template-columns: repeat(2, 1fr); }
   .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 44px; }
-  .about-pillars { max-width: 420px; }
+  .about-pillars { max-width: 420px; margin-inline: auto; }
 }
 
+/* ---------- Mobile (≤ 760px) ---------- */
 @media (max-width: 760px) {
+  /* Reduz o espaçamento vertical das seções */
+  .features, .products, .about, .contact { padding: 72px 0; }
+  .benefits { padding: 54px 0; }
+  .section-head { margin-bottom: 40px; }
+
+  /* Header / menu */
+  .nav-logo-mark { font-size: 1.6rem; }
   .nav-toggle { display: flex; }
   .nav-menu {
     position: fixed;
     inset: 0 0 0 auto;
-    width: min(78vw, 320px);
+    width: min(82vw, 340px);
     flex-direction: column;
     align-items: flex-start;
     justify-content: center;
-    gap: 28px;
-    padding: 60px 40px;
+    gap: 26px;
+    padding: 80px 38px 40px;
     background: rgba(6,43,39,.98);
     backdrop-filter: blur(8px);
+    box-shadow: -20px 0 60px rgba(0,0,0,.35);
     transform: translateX(100%);
     transition: transform .35s ease;
   }
+  .nav-menu a { font-size: 1rem; }
+  .nav-menu .nav-cta { margin-top: 8px; }
   .nav-menu.open { transform: none; }
   .nav-toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
   .nav-toggle.open span:nth-child(2) { opacity: 0; }
   .nav-toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-  .benefits-band { gap: 18px; }
-  .benefit { flex: 1 1 40%; justify-content: flex-start; }
+  /* Hero: menos topo, imagem aproveitando a largura */
+  .hero { min-height: auto; }
+  .hero-inner { padding-top: 92px; padding-bottom: 56px; }
+  .hero-art { margin-bottom: 28px; border-radius: 14px; }
+  .hero-art img { border-radius: 14px; }
+  .hero-actions { width: 100%; gap: 12px; }
+  .hero-scroll { display: none; }
+
+  /* Benefícios: grade de 2 colunas centralizada */
+  .benefits-band {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px 18px;
+    padding: 30px 0;
+  }
+  .benefit {
+    flex: none;
+    justify-content: center;
+    text-align: center;
+    font-size: .85rem;
+    flex-direction: column;
+    gap: 8px;
+  }
   .benefit + .benefit { border-left: 0; }
+
+  /* Sobre / contato: títulos centralizados no mobile */
+  .about-text .section-title,
+  .contact-copy .section-title { text-align: center; }
+  .about-text .section-tag,
+  .contact-copy .section-tag { display: block; text-align: center; }
+  .about-signature { text-align: center; }
+
+  .footer-inner { flex-direction: column; gap: 26px; }
   .footer-bottom { justify-content: center; text-align: center; }
 }
 
+/* ---------- Celulares pequenos (≤ 520px) ---------- */
 @media (max-width: 520px) {
+  .container { padding: 0 18px; }
+
   .features-grid, .products-grid { grid-template-columns: 1fr; }
+  .feature-card { padding: 30px 22px; }
+
   .hero-actions { flex-direction: column; }
-  .btn { text-align: center; }
-  .contact-form { padding: 28px 22px; }
+  .btn { width: 100%; text-align: center; padding: 15px 24px; }
+
+  .product-thumb { height: 180px; }
+
+  .contact-form { padding: 26px 20px; }
   .pillar:nth-child(2), .pillar:nth-child(3) { transform: none; }
+
+  /* Benefícios em 1 coluna para não apertar */
+  .benefits-band { grid-template-columns: 1fr; gap: 18px; }
+  .benefit { flex-direction: row; justify-content: flex-start; text-align: left; }
+}
+
+/* ---------- Telas muito estreitas (≤ 360px) ---------- */
+@media (max-width: 360px) {
+  .nav-logo-mark { font-size: 1.45rem; }
+  .footer-wordmark { font-size: 2.2rem; }
+}
+
+/* ---------- Acessibilidade: reduz animações ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
